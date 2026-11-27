@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- hero section -->
+<div class="hero p-4 p-md-5 mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-8 position-relative" style="z-index:1">
+            <span class="badge rounded-pill bg-light text-dark mb-3 px-3 py-2"><i class="bi bi-geo-alt-fill text-danger"></i> Thapar Institute, Patiala</span>
+            <h1>Lost something on campus?<br>Let's find it together.</h1>
+            <p class="lead mb-4">Report lost or found items with a photo, search all reports in one place and get your belongings back faster.</p>
+
+            <form action="{{ url_for('browse_items') }}" class="hero-search d-flex mb-4">
+                <span class="d-flex align-items-center px-2 text-muted"><i class="bi bi-search"></i></span>
+                <input type="text" name="q" class="form-control" placeholder="Search wallet, ID card, charger, library...">
+                <button class="btn btn-primary px-4">Search</button>
+            </form>
+
+            <a href="{{ url_for('report_item', type='lost') }}" class="btn btn-light btn-lg me-2 mb-2 fw-semibold" style="color:#8a1538"><i class="bi bi-exclamation-circle"></i> I Lost Something</a>
+            <a href="{{ url_for('report_item', type='found') }}" class="btn btn-outline-light btn-lg mb-2"><i class="bi bi-hand-thumbs-up"></i> I Found Something</a>
+        </div>
+        <div class="col-lg-4 text-center d-none d-lg-block">
+            <div class="hero-logo-box d-inline-block">
+                <img src="{{ url_for('static', filename='img/thapar-logo.png') }}" alt="Thapar Institute of Engineering & Technology">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- stats -->
+<div class="row g-3 mb-5">
+    <div class="col-6 col-md-3">
+        <div class="stat-box"><div class="stat-icon icon-maroon"><i class="bi bi-collection"></i></div>
+            <div><h3>{{ stats.total }}</h3><p>Total Reports</p></div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-box"><div class="stat-icon icon-red"><i class="bi bi-question-circle"></i></div>
+            <div><h3>{{ stats.lost }}</h3><p>Lost Items</p></div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-box"><div class="stat-icon icon-green"><i class="bi bi-box-seam"></i></div>
+            <div><h3>{{ stats.found }}</h3><p>Found Items</p></div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-box"><div class="stat-icon icon-blue"><i class="bi bi-emoji-smile"></i></div>
+            <div><h3>{{ stats.recovered }}</h3><p>Recovered</p></div></div>
+    </div>
+</div>
+
+<!-- recent items -->
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <h3 class="section-title mb-0">Recent Reports</h3>
+    <a href="{{ url_for('browse_items') }}" class="fw-semibold">View all <i class="bi bi-arrow-right"></i></a>
+</div>
+
+<div class="row mb-4">
+    {% for item in recent %}
+        {% include "_item_card.html" %}
+    {% else %}
+        <div class="col-12">
+            <div class="text-center bg-white rounded-4 p-5 shadow-sm">
+                <i class="bi bi-inbox fs-1 text-muted"></i>
+                <p class="text-muted mt-2 mb-3">No items reported yet. Be the first one!</p>
+                <a href="{{ url_for('report_item') }}" class="btn btn-primary">Report an Item</a>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<!-- how it works -->
+<h3 class="section-title mb-4 mt-2">How It Works</h3>
+<div class="row g-4 mb-3">
+    <div class="col-md-4">
+        <div class="step-card">
+            <div class="step-number"><i class="bi bi-pencil-square"></i></div>
+            <h5 class="fw-semibold">1. Report</h5>
+            <p class="text-muted small mb-0">Lost or found something? Post it with a photo, location and date. Photos are stored safely on Amazon S3.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="step-card">
+            <div class="step-number"><i class="bi bi-search"></i></div>
+            <h5 class="fw-semibold">2. Search</h5>
+            <p class="text-muted small mb-0">Search all reports by keyword, category or status from any device, anywhere on campus.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="step-card">
+            <div class="step-number"><i class="bi bi-chat-dots"></i></div>
+            <h5 class="fw-semibold">3. Connect & Recover</h5>
+            <p class="text-muted small mb-0">Message the person who posted it, meet up, and mark the item as recovered.</p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

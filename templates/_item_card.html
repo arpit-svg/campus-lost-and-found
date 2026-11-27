@@ -1,0 +1,29 @@
+{# small reusable card for showing one item, used with include in index.html and items.html #}
+<div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+    <div class="card h-100 item-card">
+        <a href="{{ url_for('item_detail', item_id=item.item_id) }}" class="item-img-wrap d-block">
+            {% if item.image_url %}
+                <img src="{{ item.image_url }}" class="item-img" alt="{{ item.title }}">
+            {% else %}
+                <div class="item-img no-img d-flex align-items-center justify-content-center">
+                    <i class="bi bi-image fs-1" style="color:#c9a3ad"></i>
+                </div>
+            {% endif %}
+            <span class="item-type-badge {% if item.type == 'lost' %}badge-lost{% else %}badge-found{% endif %}">
+                {{ item.type|upper }}
+            </span>
+            {% if item.status == 'recovered' %}
+                <span class="item-status-badge badge rounded-pill bg-dark"><i class="bi bi-check2"></i> Recovered</span>
+            {% endif %}
+        </a>
+        <div class="card-body">
+            <span class="category-chip">{{ item.category }}</span>
+            <h6 class="card-title fw-semibold mt-2 mb-2">{{ item.title }}</h6>
+            <p class="card-text small text-muted mb-1"><i class="bi bi-geo-alt-fill text-danger"></i> {{ item.location }}</p>
+            <p class="card-text small text-muted mb-0"><i class="bi bi-calendar-event"></i> {{ item.date }}</p>
+        </div>
+        <div class="card-footer bg-white border-0 pt-0 pb-3">
+            <a href="{{ url_for('item_detail', item_id=item.item_id) }}" class="btn btn-outline-primary btn-sm w-100">View Details <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+</div>

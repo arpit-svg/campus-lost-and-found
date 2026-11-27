@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{% if edit %}Edit Report{% else %}Report Item{% endif %} - Campus Lost & Found{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card form-card">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-1">{% if edit %}Edit Report{% else %}Report a Lost / Found Item{% endif %}</h3>
+                <p class="text-muted mb-4">Fill in as many details as you can. It helps others identify the item.</p>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold d-block">This item is *</label>
+                        <input type="radio" class="btn-check" name="type" id="lost" value="lost" {% if form.type != 'found' %}checked{% endif %}>
+                        <label class="btn btn-outline-danger px-4" for="lost"><i class="bi bi-question-circle"></i> I Lost it</label>
+                        <input type="radio" class="btn-check" name="type" id="found" value="found" {% if form.type == 'found' %}checked{% endif %}>
+                        <label class="btn btn-outline-success px-4" for="found"><i class="bi bi-box-seam"></i> I Found it</label>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Item Name *</label>
+                        <input type="text" name="title" class="form-control" value="{{ form.title }}" placeholder="e.g. Black HP Laptop Charger" maxlength="80" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Description</label>
+                        <textarea name="description" class="form-control" rows="3" maxlength="500" placeholder="Colour, brand, any marks or stickers...">{{ form.description }}</textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Category *</label>
+                            <select name="category" class="form-select" required>
+                                <option value="">-- Select --</option>
+                                {% for c in categories %}
+                                    <option value="{{ c }}" {% if c == form.category %}selected{% endif %}>{{ c }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Date Lost / Found *</label>
+                            <input type="date" name="date" id="date" class="form-control" value="{{ form.date }}" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Location *</label>
+                            <input type="text" name="location" class="form-control" value="{{ form.location }}" list="locations" placeholder="e.g. Library 2nd floor" required>
+                            <datalist id="locations">
+                                <option value="Library">
+                                <option value="Cafeteria">
+                                <option value="Main Auditorium">
+                                <option value="Hostel">
+                                <option value="Sports Complex">
+                                <option value="Computer Lab">
+                                <option value="Parking Area">
+                                <option value="Lecture Hall">
+                            </datalist>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Contact Phone (optional)</label>
+                            <input type="tel" name="contact_phone" class="form-control" value="{{ form.contact_phone }}">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Photo {% if edit %}(leave empty to keep current photo){% endif %}</label>
+                        <input type="file" name="image" id="image" class="form-control" accept="image/*">
+                        <div class="form-text">Max 5 MB. Stored in Amazon S3.</div>
+                        <img id="preview" class="img-thumbnail mt-2 d-none" style="max-height:200px">
+                    </div>
+
+                    <button class="btn btn-primary px-4">{% if edit %}Save Changes{% else %}Submit Report{% endif %}</button>
+                    {% if edit %}
+                        <a href="{{ url_for('item_detail', item_id=form.item_id) }}" class="btn btn-secondary">Cancel</a>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

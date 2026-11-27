@@ -1,0 +1,458 @@
+/* ============================================
+   Campus Lost & Found - theme (Thapar colours)
+   ============================================ */
+
+:root {
+    --thapar-red: #c8102e;
+    --thapar-maroon: #8a1538;
+    --thapar-dark: #3d0a16;
+    --soft-bg: #f7f4f5;
+
+    /* make Bootstrap's "primary" colour Thapar red */
+    --bs-primary: #c8102e;
+    --bs-primary-rgb: 200, 16, 46;
+    --bs-link-color: #b00e28;
+    --bs-link-color-rgb: 176, 14, 40;
+    --bs-link-hover-color: #8a1538;
+    --bs-link-hover-color-rgb: 138, 21, 56;
+    --bs-body-font-family: "Poppins", sans-serif;
+}
+
+body {
+    background-color: var(--soft-bg);
+    color: #2d2d2d;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--thapar-red);
+    --bs-btn-border-color: var(--thapar-red);
+    --bs-btn-hover-bg: var(--thapar-maroon);
+    --bs-btn-hover-border-color: var(--thapar-maroon);
+    --bs-btn-active-bg: var(--thapar-dark);
+    --bs-btn-active-border-color: var(--thapar-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--thapar-red);
+    --bs-btn-border-color: var(--thapar-red);
+    --bs-btn-hover-bg: var(--thapar-red);
+    --bs-btn-hover-border-color: var(--thapar-red);
+    --bs-btn-active-bg: var(--thapar-maroon);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #e57b8c;
+    box-shadow: 0 0 0 0.2rem rgba(200, 16, 46, 0.15);
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+}
+
+/* ---------- navbar ---------- */
+.navbar-custom {
+    background: white;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    border-top: 4px solid var(--thapar-red);
+}
+
+.navbar-custom .nav-link {
+    color: #444;
+    font-weight: 500;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+
+.navbar-custom .nav-link:hover,
+.navbar-custom .nav-link.active {
+    color: var(--thapar-red);
+}
+
+.brand-logo {
+    height: 42px;
+}
+
+.brand-text {
+    line-height: 1.1;
+    border-left: 2px solid #eee;
+    padding-left: 10px;
+}
+
+.brand-text .title {
+    font-weight: 700;
+    color: var(--thapar-maroon);
+    font-size: 1.1rem;
+}
+
+.brand-text .sub {
+    font-size: 0.7rem;
+    color: #888;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ---------- hero ---------- */
+.hero {
+    background: linear-gradient(120deg, var(--thapar-dark) 0%, var(--thapar-maroon) 45%, var(--thapar-red) 100%);
+    border-radius: 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* soft circles in the background for decoration */
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.hero::before {
+    width: 380px;
+    height: 380px;
+    right: -100px;
+    top: -120px;
+}
+
+.hero::after {
+    width: 220px;
+    height: 220px;
+    right: 180px;
+    bottom: -120px;
+}
+
+.hero h1 {
+    font-weight: 700;
+    font-size: 2.6rem;
+}
+
+.hero .lead {
+    opacity: 0.9;
+}
+
+.hero-logo-box {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    position: relative;
+    z-index: 1;
+}
+
+.hero-logo-box img {
+    max-width: 210px;
+}
+
+.hero-search {
+    background: white;
+    border-radius: 14px;
+    padding: 6px;
+    max-width: 560px;
+}
+
+.hero-search input {
+    border: none;
+}
+
+.hero-search input:focus {
+    box-shadow: none;
+}
+
+/* ---------- stats ---------- */
+.stat-box {
+    background: white;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.stat-box h3 {
+    font-weight: 700;
+    margin-bottom: 0;
+    color: #222;
+}
+
+.stat-box p {
+    color: #888;
+    font-size: 0.85rem;
+    margin-bottom: 0;
+}
+
+.icon-red { background: #fde8eb; color: var(--thapar-red); }
+.icon-green { background: #e3f6ea; color: #198754; }
+.icon-blue { background: #e7f0fe; color: #0d6efd; }
+.icon-maroon { background: #f3e6ea; color: var(--thapar-maroon); }
+.icon-orange { background: #fff1e0; color: #e67e22; }
+
+/* ---------- section headings ---------- */
+.section-title {
+    font-weight: 700;
+    color: var(--thapar-dark);
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: var(--thapar-red);
+    border-radius: 2px;
+    margin-top: 6px;
+}
+
+/* ---------- how it works ---------- */
+.step-card {
+    background: white;
+    border-radius: 18px;
+    padding: 28px 22px;
+    text-align: center;
+    height: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--thapar-red), var(--thapar-maroon));
+    color: white;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+}
+
+/* ---------- item cards ---------- */
+.item-card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+}
+
+.item-img-wrap {
+    position: relative;
+}
+
+.item-img {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.no-img {
+    background: linear-gradient(135deg, #f1e4e7, #f8f1f3);
+}
+
+.item-type-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.item-status-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+}
+
+.badge-lost { background: var(--thapar-red); color: white; }
+.badge-found { background: #198754; color: white; }
+
+.category-chip {
+    background: #f3e6ea;
+    color: var(--thapar-maroon);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* ---------- general cards / forms ---------- */
+.card {
+    border-radius: 16px;
+}
+
+.form-card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* login / register split card */
+.auth-card {
+    border: none;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+}
+
+.auth-side {
+    background: linear-gradient(160deg, var(--thapar-dark), var(--thapar-maroon) 60%, var(--thapar-red));
+    color: white;
+}
+
+.auth-side .logo-circle {
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    display: inline-block;
+}
+
+.auth-side .logo-circle img {
+    width: 150px;
+}
+
+/* page header strip used on inner pages */
+.page-header {
+    background: white;
+    border-radius: 18px;
+    padding: 22px 26px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-left: 6px solid var(--thapar-red);
+}
+
+/* tables */
+.table-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.table thead th {
+    background: #faf3f5;
+    color: var(--thapar-maroon);
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-bottom: none;
+}
+
+.thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.nav-tabs .nav-link.active {
+    color: var(--thapar-red);
+    font-weight: 600;
+}
+
+.nav-tabs .nav-link {
+    color: #555;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--thapar-red), var(--thapar-maroon));
+}
+
+/* message bubbles */
+.message-bubble {
+    background: white;
+    border-radius: 14px;
+    border-left: 4px solid var(--thapar-red);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--thapar-maroon);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+/* ---------- footer ---------- */
+.footer {
+    background: var(--thapar-dark);
+    color: #e9d6db;
+}
+
+.footer a {
+    color: #e9d6db;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+.footer-logo {
+    background: white;
+    border-radius: 12px;
+    padding: 10px 14px;
+    height: 100px;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.85rem;
+}
+
+.aws-chip {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    display: inline-block;
+    margin: 3px 2px;
+}
+
+/* flash messages */
+.alert {
+    border-radius: 12px;
+    border: none;
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+}

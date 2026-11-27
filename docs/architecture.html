@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Architecture - Campus Lost & Found</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; font-family: Poppins, Arial, sans-serif; background: white; }
+  .wrap { width: 1400px; height: 800px; position: relative; padding: 0; }
+  .box { position: absolute; border-radius: 16px; background: white; border: 2px solid #e6cfd5;
+         box-shadow: 0 6px 18px rgba(0,0,0,.08); text-align: center; padding: 14px 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+  .box i { font-size: 34px; color: #c8102e; display: block; margin-bottom: 4px; }
+  .box h4 { margin: 0; font-size: 20px; color: #3d0a16; }
+  .box p { margin: 6px 0 0; font-size: 15px; color: #666; line-height: 1.35; }
+  .cloud { position: absolute; left: 330px; top: 30px; width: 1040px; height: 700px; border: 3px dashed #c8102e;
+           border-radius: 26px; background: #fdf6f7; }
+  .cloud-label { position: absolute; left: 355px; top: 12px; background: #c8102e; color: white; font-weight: 600;
+                 padding: 4px 16px; border-radius: 20px; font-size: 15px; }
+  .eb { position: absolute; left: 380px; top: 250px; width: 360px; height: 260px; border-radius: 20px;
+        background: #8a1538; color: white; padding: 18px; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; justify-content: center; }
+  .eb h3 { margin: 0 0 4px; font-size: 20px; }
+  .eb .sub { font-size: 13px; opacity: .85; margin-bottom: 12px; }
+  .inner { background: rgba(255,255,255,.14); border-radius: 12px; padding: 8px; margin: 7px 10px; font-size: 14px; }
+  svg { position: absolute; left: 0; top: 0; }
+  .lbl { position: absolute; font-size: 12.5px; color: #3d0a16; background: white; padding: 2px 8px;
+         border-radius: 10px; border: 1px solid #e6cfd5; font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="cloud"></div>
+  <div class="cloud-label">AWS Cloud &middot; Region us-east-1 (N. Virginia)</div>
+
+  <svg width="1400" height="800">
+    <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c8102e"/></marker></defs>
+    <g stroke="#c8102e" stroke-width="3" fill="none" marker-end="url(#a)">
+      <line x1="260" y1="380" x2="374" y2="380"/>        <!-- user -> EB -->
+      <line x1="746" y1="320" x2="900" y2="185"/>        <!-- EB -> DynamoDB -->
+      <line x1="746" y1="440" x2="900" y2="560"/>        <!-- EB -> S3 -->
+      <line x1="560" y1="200" x2="560" y2="244"/>        <!-- IAM -> EB -->
+      <line x1="560" y1="516" x2="560" y2="580"/>        <!-- EB -> CloudWatch -->
+    </g>
+    <path d="M145 472 C 145 785, 1000 790, 1120 686" stroke="#8a1538" stroke-width="2.5" stroke-dasharray="8 6" fill="none" marker-end="url(#a)"/>
+  </svg>
+
+  <div class="box" style="left:30px; top:290px; width:230px; height:180px;">
+    <h4>Users</h4>
+    <p>Students, Staff &amp; Admin<br>Web browser on laptop / mobile</p>
+  </div>
+  <div class="lbl" style="left:270px; top:350px;">HTTP</div>
+
+  <div class="eb">
+    <h3>AWS Elastic Beanstalk</h3>
+    <div class="sub">EC2 t3.micro &middot; Amazon Linux 2023 &middot; Python 3.12</div>
+    <div class="inner">nginx (reverse proxy)</div>
+    <div class="inner">gunicorn (WSGI server)</div>
+    <div class="inner"><b>Flask App</b> &ndash; Pages + REST API + boto3</div>
+  </div>
+
+  <div class="box" style="left:450px; top:90px; width:220px; height:110px;">
+    <h4>IAM Role</h4><p>LabInstanceProfile</p>
+  </div>
+  <div class="box" style="left:440px; top:585px; width:240px; height:120px;">
+    <h4>Amazon CloudWatch</h4><p>Logs &amp; health metrics</p>
+  </div>
+
+  <div class="box" style="left:905px; top:80px; width:430px; height:200px;">
+    <h4>Amazon DynamoDB</h4>
+    <p><b>LF_Users</b> (email)<br><b>LF_Items</b> (item_id)<br><b>LF_Messages</b> (item_id, message_id)</p>
+  </div>
+  <div class="lbl" style="left:760px; top:225px;">put / get / scan / query</div>
+
+  <div class="box" style="left:905px; top:480px; width:430px; height:200px;">
+    <h4>Amazon S3</h4>
+    <p>Private bucket: campus-lost-found-1024240128<br>item-images/*.jpg, *.png<br>Presigned URLs (valid 1 hour)</p>
+  </div>
+  <div class="lbl" style="left:770px; top:470px;">upload image</div>
+  <div class="lbl" style="left:470px; top:752px;">browser loads photo via presigned URL</div>
+</div>
+</body>
+</html>

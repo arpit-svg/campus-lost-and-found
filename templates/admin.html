@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Admin Panel - Campus Lost & Found{% endblock %}
+{% block content %}
+
+<div class="page-header mb-4"><h3 class="fw-bold mb-1"><i class="bi bi-shield-lock"></i> Admin Panel</h3><p class="text-muted mb-0">Monitor the system, manage reports and users.</p></div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md"><div class="stat-box"><div class="stat-icon icon-orange"><i class="bi bi-people"></i></div><div><h3>{{ users|length }}</h3><p>Users</p></div></div></div>
+    <div class="col-6 col-md"><div class="stat-box"><div class="stat-icon icon-maroon"><i class="bi bi-collection"></i></div><div><h3>{{ stats.total }}</h3><p>Reports</p></div></div></div>
+    <div class="col-6 col-md"><div class="stat-box"><div class="stat-icon icon-red"><i class="bi bi-question-circle"></i></div><div><h3>{{ stats.lost }}</h3><p>Lost</p></div></div></div>
+    <div class="col-6 col-md"><div class="stat-box"><div class="stat-icon icon-green"><i class="bi bi-box-seam"></i></div><div><h3>{{ stats.found }}</h3><p>Found</p></div></div></div>
+    <div class="col-6 col-md"><div class="stat-box"><div class="stat-icon icon-blue"><i class="bi bi-emoji-smile"></i></div><div><h3>{{ stats.recovered }}</h3><p>Recovered</p></div></div></div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card form-card h-100">
+            <div class="card-body">
+                <h6 class="fw-bold">Reports by Category</h6>
+                {% set max_count = category_counts.values()|max if category_counts else 1 %}
+                {% for cat, count in category_counts|dictsort(by='value', reverse=true) %}
+                    <div class="small">{{ cat }} ({{ count }})</div>
+                    <div class="progress mb-2" style="height:8px">
+                        <div class="progress-bar" style="width: {{ (count / max_count * 100)|round }}%"></div>
+                    </div>
+                {% else %}
+                    <p class="text-muted small">No data yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card form-card h-100">
+            <div class="card-body">
+                <h6 class="fw-bold">Recovery Rate</h6>
+                {% set rate = (stats.recovered / stats.total * 100)|round(1) if stats.total else 0 %}
+                <h1 class="fw-bold text-primary">{{ rate }}%</h1>
+                <p class="text-muted small mb-0">{{ stats.recovered }} of {{ stats.total }} reported items have been recovered. {{ stats.open }} still open.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ul class="nav nav-tabs" role="tablist">
+    <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#items-tab">All Reports</button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#users-tab">Users</button></li>
+</ul>
+
+<div class="tab-content bg-white border border-top-0 p-3 mb-4 rounded-bottom-4 shadow-sm">
+    <div class="tab-pane fade show active" id="items-tab">
+        <input type="text" class="form-control mb-3 table-filter" data-table="items-table" placeholder="Filter reports...">
+        <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle" id="items-table">
+            <thead><tr><th>Item</th><th>Type</th><th>Category</th><th>Posted By</th><th>Posted On</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+            {% for item in items %}
+                <tr>
+                    <td><a href="{{ url_for('item_detail', item_id=item.item_id) }}">{{ item.title }}</a></td>
+                    <td>{{ item.type|capitalize }}</td>
+                    <td>{{ item.category }}</td>
+                    <td>{{ item.posted_by_name }}<br><small class="text-muted">{{ item.posted_by }}</small></td>
+                    <td><small>{{ item.created_at }}</small></td>
+                    <td>{% if item.status == 'recovered' %}<span class="badge bg-secondary">Recovered</span>{% else %}<span class="badge bg-warning text-dark">Open</span>{% endif %}</td>
+                    <td>
+                        <form method="POST" action="{{ url_for('delete_item', item_id=item.item_id) }}" class="confirm-delete">
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-muted">No reports.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="users-tab">
+        <input type="text" class="form-control mb-3 table-filter" data-table="users-table" placeholder="Filter users...">
+        <div class="table-responsive">
+        <table class="table table-sm table-hover align-middle" id="users-table">
+            <thead><tr><th>Name</th><th>Email</th><th>Roll No.</th><th>Phone</th><th>Role</th><th>Joined</th><th></th></tr></thead>
+            <tbody>
+            {% for u in users %}
+                <tr>
+                    <td>{{ u.name }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>{{ u.roll_no }}</td>
+                    <td>{{ u.phone }}</td>
+                    <td>{% if u.role == 'admin' %}<span class="badge bg-dark">Admin</span>{% else %}User{% endif %}</td>
+                    <td><small>{{ u.created_at }}</small></td>
+                    <td>
+                        {% if u.email != session.email %}
+                        <form method="POST" action="{{ url_for('admin_delete_user', email=u.email) }}" class="confirm-delete">
+                            <button class="btn btn-sm btn-outline-danger" title="Remove user and their reports"><i class="bi bi-person-x"></i></button>
+                        </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
